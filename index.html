@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="text-scale" content="scale">
+    <title>Text Summarizer</title>
+    <link rel="stylesheet" href="static/index.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>
+            Text Summarizer
+        </h1>
+        <p class="subtitle">
+            Using Hugging Face Transformer
+        </p>
+        <form id="summarization-form">
+            <label for="dialogue-input">Enter text you want to summarize</label>
+            <textarea id="dialogue-input" name="dialogue" placeholder="Paste or type text to summarize..." required></textarea>
+            <button type="submit">Submit</button>
+        </form>
+        <div class="summary-output">
+            <h2>Content Summary</h2>
+            <p id="summary-text" aria-live="polite"></p>
+        </div>
+    </main>
+
+    <script>
+        // Listen for the form submission event and handle it asynchronously
+        document.getElementById("summarization-form").addEventListener("submit", async (e) => {
+            // Prevent the browser's default page reload on form submit
+            e.preventDefault();
+
+            // Get references to the required HTML elements
+            const dialogueInput = document.getElementById("dialogue-input");
+            const summaryText = document.getElementById("summary-text");
+            const submitButton = e.currentTarget.querySelector('button[type="submit"]');
+
+            // Read the input text, remove extra whitespace, and warn if blank
+            const dialogue = dialogueInput.value.trim();
+            if (!dialogue) {
+                summaryText.textContent = "Please enter some text to summarize.";
+                dialogueInput.focus();
+                return;
+            }
+
+            // Show a loading message and disable the button to prevent duplicate requests
+            summaryText.textContent = "Processing...";
+            submitButton.disabled = true;
+
+            try {
+                // Send the dialogue text to the backend API as JSON using a POST request
+                const response = await fetch("/summarize/", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ dialogue }),
+                });
+
+                // Throw an error if the server responds with a non-2xx HTTP status code
+                if (!response.ok) {
+                    const errData = await response.json().catch(() => null);
+                    throw new Error(errData?.detail || `Server error: ${response.status}`);
+                }
+
+                // Parse the JSON response and display the returned summary (or a fallback message)
+                const data = await response.json();
+                summaryText.textContent = data.summary || "No summary returned.";
+            } catch (err) {
+                // Display any network or server errors in the summary output area
+                summaryText.textContent = `Error: ${err.message}`;
+            } finally {
+                // Re-enable the submit button whether the request succeeded or failed
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

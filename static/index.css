@@ -1,0 +1,573 @@
+@layer reset, base, components;
+
+@layer reset {
+  /* Targeted element reset instead of universal (*) so cascade layers and custom elements stay cleanly overridable */
+  :where(html, body, main, div, h1, h2, h3, p, form, label, textarea, button) {
+    box-sizing: border-box;
+  }
+
+  :where(body, h1, h2, h3, p, form) {
+    margin: 0;
+  }
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Tier 1: Light & Dark Palette Primitives */
+  --palette-canvas-light: #f6f5f1;
+  --palette-canvas-dark: #0e1015;
+
+  --palette-surface-light: #ffffff;
+  --palette-surface-dark: #161922;
+
+  --palette-input-light: #ffffff;
+  --palette-input-dark: #10131a;
+
+  --palette-output-light: #f7f6f2;
+  --palette-output-dark: #1c202b;
+
+  --palette-output-empty-light: #faf9f6;
+  --palette-output-empty-dark: #13161f;
+
+  --palette-text-primary-light: #18181b;
+  --palette-text-primary-dark: #f4f4f5;
+
+  --palette-text-secondary-light: #52525b;
+  --palette-text-secondary-dark: #b4b8c5;
+
+  --palette-text-output-light: #27272a;
+  --palette-text-output-dark: #e4e4e7;
+
+  --palette-text-muted-light: #63636d;
+  --palette-text-muted-dark: #8e94a5;
+
+  --palette-border-surface-light: #e4e4e7;
+  --palette-border-surface-dark: #272c3a;
+
+  --palette-border-subtle-light: #d4d4d8;
+  --palette-border-subtle-dark: #2e3446;
+
+  --palette-border-control-light: #71717a;
+  --palette-border-control-dark: #6e7585;
+
+  --palette-border-control-hover-light: #3f3f46;
+  --palette-border-control-hover-dark: #9ca3af;
+
+  --palette-accent-light: #4338ca;
+  --palette-accent-dark: #818cf8;
+
+  --palette-accent-hover-light: #3730a3;
+  --palette-accent-hover-dark: #a5b4fc;
+
+  --palette-accent-text-light: #ffffff;
+  --palette-accent-text-dark: #0c0e1a;
+
+  --palette-focus-ring-light: #312e81;
+  --palette-focus-ring-dark: #a5b4fc;
+
+  --palette-badge-bg-light: #fef3c7;
+  --palette-badge-bg-dark: #2a2010;
+
+  --palette-badge-text-light: #92400e;
+  --palette-badge-text-dark: #fcd34d;
+
+  --palette-badge-border-light: #fde68a;
+  --palette-badge-border-dark: #5c4318;
+
+  --palette-badge-dot-light: #d97706;
+  --palette-badge-dot-dark: #fbbf24;
+
+  --palette-danger-light: #b91c1c;
+  --palette-danger-dark: #f87171;
+
+  --palette-selection-bg-light: #e0e7ff;
+  --palette-selection-bg-dark: #312e81;
+
+  --palette-selection-text-light: #1e1b4b;
+  --palette-selection-text-dark: #f4f4f5;
+
+  --palette-scrollbar-track-light: #eeede8;
+  --palette-scrollbar-track-dark: #1b1f29;
+
+  --palette-scrollbar-thumb-light: #6f6f78;
+  --palette-scrollbar-thumb-dark: #7b8294;
+
+  /* Tier 2: Semantic Tokens (Light default + prefers-color-scheme fallback) */
+  --bg-canvas: var(--palette-canvas-light);
+  --bg-surface: var(--palette-surface-light);
+  --bg-input: var(--palette-input-light);
+  --bg-output: var(--palette-output-light);
+  --bg-output-empty: var(--palette-output-empty-light);
+
+  --text-primary: var(--palette-text-primary-light);
+  --text-secondary: var(--palette-text-secondary-light);
+  --text-output: var(--palette-text-output-light);
+  --text-muted: var(--palette-text-muted-light);
+
+  --border-surface: var(--palette-border-surface-light);
+  --border-subtle: var(--palette-border-subtle-light);
+  --border-control: var(--palette-border-control-light);
+  --border-control-hover: var(--palette-border-control-hover-light);
+
+  --color-accent: var(--palette-accent-light);
+  --color-accent-hover: var(--palette-accent-hover-light);
+  --color-accent-text: var(--palette-accent-text-light);
+  --color-focus-ring: var(--palette-focus-ring-light);
+  --color-danger: var(--palette-danger-light);
+
+  --badge-bg: var(--palette-badge-bg-light);
+  --badge-text: var(--palette-badge-text-light);
+  --badge-border: var(--palette-badge-border-light);
+  --badge-dot: var(--palette-badge-dot-light);
+
+  --selection-bg: var(--palette-selection-bg-light);
+  --selection-text: var(--palette-selection-text-light);
+  --scrollbar-track: var(--palette-scrollbar-track-light);
+  --scrollbar-thumb: var(--palette-scrollbar-thumb-light);
+
+  --bg-glow-top: rgba(67, 56, 202, 0.07);
+  --bg-glow-accent: rgba(245, 158, 11, 0.06);
+
+  --shadow-card:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 8px 24px -4px rgba(24, 24, 27, 0.06),
+    0 20px 48px -12px rgba(24, 24, 27, 0.05);
+  --shadow-input: inset 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-input-focus: 0 0 0 4px rgba(67, 56, 202, 0.14);
+  --shadow-button:
+    0 1px 2px rgba(24, 24, 27, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-button-hover:
+    0 4px 12px rgba(55, 48, 163, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  /* Typography & Radii Tokens */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --radius-card: 1.25rem;
+  --radius-control: 0.875rem;
+  --radius-button: 0.75rem;
+
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--palette-canvas-dark);
+    --bg-surface: var(--palette-surface-dark);
+    --bg-input: var(--palette-input-dark);
+    --bg-output: var(--palette-output-dark);
+    --bg-output-empty: var(--palette-output-empty-dark);
+
+    --text-primary: var(--palette-text-primary-dark);
+    --text-secondary: var(--palette-text-secondary-dark);
+    --text-output: var(--palette-text-output-dark);
+    --text-muted: var(--palette-text-muted-dark);
+
+    --border-surface: var(--palette-border-surface-dark);
+    --border-subtle: var(--palette-border-subtle-dark);
+    --border-control: var(--palette-border-control-dark);
+    --border-control-hover: var(--palette-border-control-hover-dark);
+
+    --color-accent: var(--palette-accent-dark);
+    --color-accent-hover: var(--palette-accent-hover-dark);
+    --color-accent-text: var(--palette-accent-text-dark);
+    --color-focus-ring: var(--palette-focus-ring-dark);
+    --color-danger: var(--palette-danger-dark);
+
+    --badge-bg: var(--palette-badge-bg-dark);
+    --badge-text: var(--palette-badge-text-dark);
+    --badge-border: var(--palette-badge-border-dark);
+    --badge-dot: var(--palette-badge-dot-dark);
+
+    --selection-bg: var(--palette-selection-bg-dark);
+    --selection-text: var(--palette-selection-text-dark);
+    --scrollbar-track: var(--palette-scrollbar-track-dark);
+    --scrollbar-thumb: var(--palette-scrollbar-thumb-dark);
+
+    --bg-glow-top: rgba(129, 140, 248, 0.11);
+    --bg-glow-accent: rgba(251, 191, 36, 0.06);
+
+    --shadow-card:
+      0 1px 2px rgba(0, 0, 0, 0.3),
+      0 12px 32px -4px rgba(0, 0, 0, 0.45),
+      0 24px 60px -12px rgba(0, 0, 0, 0.4);
+    --shadow-input: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-input-focus: 0 0 0 4px rgba(129, 140, 248, 0.22);
+    --shadow-button:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    --shadow-button-hover:
+      0 6px 18px rgba(129, 140, 248, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--palette-canvas-light), var(--palette-canvas-dark));
+    --bg-surface: light-dark(var(--palette-surface-light), var(--palette-surface-dark));
+    --bg-input: light-dark(var(--palette-input-light), var(--palette-input-dark));
+    --bg-output: light-dark(var(--palette-output-light), var(--palette-output-dark));
+    --bg-output-empty: light-dark(var(--palette-output-empty-light), var(--palette-output-empty-dark));
+
+    --text-primary: light-dark(var(--palette-text-primary-light), var(--palette-text-primary-dark));
+    --text-secondary: light-dark(var(--palette-text-secondary-light), var(--palette-text-secondary-dark));
+    --text-output: light-dark(var(--palette-text-output-light), var(--palette-text-output-dark));
+    --text-muted: light-dark(var(--palette-text-muted-light), var(--palette-text-muted-dark));
+
+    --border-surface: light-dark(var(--palette-border-surface-light), var(--palette-border-surface-dark));
+    --border-subtle: light-dark(var(--palette-border-subtle-light), var(--palette-border-subtle-dark));
+    --border-control: light-dark(var(--palette-border-control-light), var(--palette-border-control-dark));
+    --border-control-hover: light-dark(var(--palette-border-control-hover-light), var(--palette-border-control-hover-dark));
+
+    --color-accent: light-dark(var(--palette-accent-light), var(--palette-accent-dark));
+    --color-accent-hover: light-dark(var(--palette-accent-hover-light), var(--palette-accent-hover-dark));
+    --color-accent-text: light-dark(var(--palette-accent-text-light), var(--palette-accent-text-dark));
+    --color-focus-ring: light-dark(var(--palette-focus-ring-light), var(--palette-focus-ring-dark));
+    --color-danger: light-dark(var(--palette-danger-light), var(--palette-danger-dark));
+
+    --badge-bg: light-dark(var(--palette-badge-bg-light), var(--palette-badge-bg-dark));
+    --badge-text: light-dark(var(--palette-badge-text-light), var(--palette-badge-text-dark));
+    --badge-border: light-dark(var(--palette-badge-border-light), var(--palette-badge-border-dark));
+    --badge-dot: light-dark(var(--palette-badge-dot-light), var(--palette-badge-dot-dark));
+
+    --selection-bg: light-dark(var(--palette-selection-bg-light), var(--palette-selection-bg-dark));
+    --selection-text: light-dark(var(--palette-selection-text-light), var(--palette-selection-text-dark));
+    --scrollbar-track: light-dark(var(--palette-scrollbar-track-light), var(--palette-scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--palette-scrollbar-thumb-light), var(--palette-scrollbar-thumb-dark));
+  }
+}
+
+@layer base {
+  :where(body) {
+    min-block-size: 100vh;
+    min-block-size: 100dvb;
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1rem, 0.5rem + 2.5dvb, 3rem);
+    padding-inline: clamp(0.75rem, 0.5rem + 2vw, 2rem);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    text-align: start;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    background-image:
+      radial-gradient(ellipse 75% 50% at 25% 0%, var(--bg-glow-top), transparent 70%),
+      radial-gradient(ellipse 55% 40% at 85% 10%, var(--bg-glow-accent), transparent 65%);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-text);
+  }
+}
+
+@layer components {
+  .container {
+    container: summarizer / inline-size;
+    inline-size: min(100%, 48rem);
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    padding-block: clamp(1.375rem, 0.9rem + 2.5vw, 2.75rem);
+    padding-inline: clamp(1.125rem, 0.75rem + 3vw, 2.75rem);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-surface);
+    border-radius: var(--radius-card);
+    corner-shape: squircle;
+    box-shadow: var(--shadow-card);
+
+    & > h1 {
+      font-size: clamp(1.625rem, 1.3rem + 1.5cqi, 2.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-wrap: balance;
+      margin-block-end: 0.75rem;
+    }
+
+    /* Tagline pill directly under the main heading */
+    & > :is(.subtitle, h3) {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 0.5rem;
+      padding-block: 0.375rem;
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--badge-text);
+      background-color: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: 999px;
+      text-wrap: balance;
+
+      &::before {
+        content: "";
+        inline-size: 0.5rem;
+        block-size: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--badge-dot);
+        flex-shrink: 0;
+      }
+    }
+
+    & > form {
+      display: flex;
+      flex-direction: column;
+
+      /* Field label tightly coupled to the textarea (Gestalt proximity) */
+      & > label {
+        display: block;
+        margin-block: 1.5rem 0.625rem;
+        padding-block-start: 1.5rem;
+        border-block-start: 1px solid var(--border-subtle);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--text-primary);
+        text-wrap: pretty;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .container form textarea {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    field-sizing: content;
+    min-block-size: 10.5rem;
+    min-block-size: 7lh;
+    max-block-size: 28rem;
+    max-block-size: 18lh;
+    margin-block-end: 1rem;
+    padding-block: 0.875rem;
+    padding-inline: 1rem;
+    font: inherit;
+    font-size: max(1rem, 1em);
+    line-height: 1.6;
+    color: var(--text-primary);
+    background-color: var(--bg-input);
+    border: 1.5px solid var(--border-control);
+    border-radius: var(--radius-control);
+    corner-shape: squircle;
+    box-shadow: var(--shadow-input);
+    resize: vertical;
+    overflow-wrap: break-word;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+
+    &::placeholder {
+      color: var(--text-muted);
+      opacity: 1;
+    }
+
+    &:hover:not(:disabled, :focus-visible) {
+      border-color: var(--border-control-hover);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 2px;
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-input-focus);
+    }
+
+    &:user-invalid {
+      border-color: var(--color-danger);
+    }
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+  }
+
+  .container form button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding-block: 0.75rem;
+    padding-inline: 1.75rem;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: var(--color-accent-text);
+    background-color: var(--color-accent);
+    border: 1px solid transparent;
+    border-radius: var(--radius-button);
+    corner-shape: squircle;
+    box-shadow: var(--shadow-button);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 120ms ease;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: var(--color-accent-hover);
+      box-shadow: var(--shadow-button-hover);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(-1px);
+      }
+    }
+
+    &:active:not(:disabled) {
+      @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0);
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 3px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  }
+
+  @container summarizer (inline-size >= 28rem) {
+    .container form button[type="submit"] {
+      inline-size: auto;
+      min-inline-size: 9.5rem;
+      align-self: flex-end;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .container form button[type="submit"] {
+      min-block-size: 52px;
+    }
+  }
+
+  .summary-output {
+    margin-block-start: 2rem;
+    padding-block: 1.25rem;
+    padding-inline: 1.375rem;
+    background-color: var(--bg-output);
+    border: 1px solid var(--border-surface);
+    border-inline-start: 4px solid var(--color-accent);
+    border-radius: var(--radius-control);
+    corner-shape: squircle;
+    transition:
+      background-color 200ms ease,
+      border-color 200ms ease;
+
+    & > :is(h2, h3) {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    & > p {
+      margin-block-start: 0.625rem;
+      max-inline-size: 65ch;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-output);
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+
+      &:empty {
+        margin-block-start: 0;
+      }
+    }
+
+    /* Quiet standby panel before a summary is rendered */
+    &:has(> p:empty) {
+      padding-block: 1rem;
+      background-color: var(--bg-output-empty);
+      border-style: dashed;
+      border-color: var(--border-subtle);
+      border-inline-start-width: 1px;
+
+      & > :is(h2, h3) {
+        color: var(--text-secondary);
+      }
+    }
+  }
+
+  /* Fallback scrollbar styling for pre-Baseline browsers lacking scrollbar-color */
+  @supports not (scrollbar-color: auto) {
+    .container form textarea::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    .container form textarea::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
+
+    .container form textarea::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 999px;
+      border: 3px solid var(--scrollbar-track);
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(body) {
+      background-image: none;
+    }
+
+    .container,
+    .container > :is(.subtitle, h3),
+    .container form textarea,
+    .summary-output {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+
+    .container > :is(.subtitle, h3)::before {
+      background-color: CanvasText;
+    }
+
+    .container form button[type="submit"] {
+      background-color: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+      box-shadow: none;
+
+      &:hover:not(:disabled) {
+        background-color: Highlight;
+        color: HighlightText;
+        border-color: Highlight;
+      }
+    }
+
+    .container form textarea:focus-visible,
+    .container form button[type="submit"]:focus-visible {
+      outline: 3px solid Highlight;
+    }
+  }
+}

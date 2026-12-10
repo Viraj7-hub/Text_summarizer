@@ -1,0 +1,14 @@
+# Model weights & local artifacts
+saved_summary_model/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# macOS metadata
+.DS_Store
